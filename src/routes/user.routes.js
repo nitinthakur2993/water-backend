@@ -1,7 +1,7 @@
-import { Router } from "express";
-import { registerUser } from "../controllers/user.controller.js";
+import {Router} from "express";
+import {registerUser} from "../controllers/user.controller.js";
 import {upload} from  "../middlewares/multer.middleware.js";
-import { verifyJWT } from "../middlewares/Auth.middleware.js";
+import {verifyJWT} from "../middlewares/Auth.middleware.js";
 import {loginUser} from "../controllers/user.controller.js"
 import {logoutUser} from  "../controllers/user.controller.js"
 
@@ -23,7 +23,7 @@ router.route("/register").post(
     registerUser
     )
 
-    router.route("/login").post( loginUser)
+    router.route("/login").post(loginUser)
 
     //secured route
     router.route("/logout").post(verifyJWT, logoutUser)
