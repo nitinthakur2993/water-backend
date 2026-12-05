@@ -32,9 +32,7 @@ export const verifyJWT = asyncHandler(async (req, _,
             } catch (error) {
                 throw new ApiResponse(401, error?.message ||
                      "Invalid Access Token")
-                
-            }
-    
-               
+        }
 
-    })
+    }
+)
