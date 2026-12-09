@@ -4,6 +4,7 @@ import {upload} from  "../middlewares/multer.middleware.js";
 import {verifyJWT} from "../middlewares/Auth.middleware.js";
 import {loginUser} from "../controllers/user.controller.js"
 import {logoutUser} from  "../controllers/user.controller.js"
+import {refreshAccessToken} from "../controllers/user.controller.js"
 
 
 const router = Router();
