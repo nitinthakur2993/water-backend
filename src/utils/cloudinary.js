@@ -11,7 +11,8 @@ const uploadOnCloudinary = async(localFilePath) => {
         if(!localFilePath) return null
         //upload the file on Cloudinary
         const response = await cloudinary.uploader.upload(localFilePath, {
-            resource_type: "auto"
+            resource_type: "auto",
+            timeout: 120000
         })
         // file has been uploaded successfull
         // console.log("file is uploaded on cloudinary",

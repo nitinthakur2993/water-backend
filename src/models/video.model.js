@@ -7,7 +7,7 @@ const videoSchema = new Schema(
         type: String,
         required: true
     },
-    thumnail: {
+    thumbnail: {
         type: String,
         required: true
     },
@@ -16,10 +16,6 @@ const videoSchema = new Schema(
         required: true
     },
     description: {
-        type: String,
-        required: true
-    },
-    title: {
         type: String,
         required: true
     },
@@ -39,7 +35,6 @@ const videoSchema = new Schema(
         type: Schema.Types.ObjectId,
         ref: "User"
     },
-
 
 },
 {
