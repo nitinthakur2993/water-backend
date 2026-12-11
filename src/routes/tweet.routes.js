@@ -9,6 +9,7 @@ import {
 } from "../controllers/tweet.controller.js";
 
 const router = Router();
+router.use(verifyJWT);
 
 router.route("/createdTweet").post(verifyJWT, createTweet);
 
