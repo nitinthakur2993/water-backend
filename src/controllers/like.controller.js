@@ -15,7 +15,7 @@ const toggleVideoLike = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Invalid videoId");
 
     }
-    const video = await video.exists({ _id: videoId });
+    const video = await Video.exists({ _id: videoId });
 
     if(!video) {
         throw new ApiError(404, "Video not found");
@@ -34,7 +34,7 @@ const toggleVideoLike = asyncHandler(async (req, res) => {
         .status(200)
         .json(
             new ApiResponse(
-                200,
+                201,
                 { isLiked: false },
                 "Video unliked successfully"
             )
@@ -47,13 +47,14 @@ const toggleVideoLike = asyncHandler(async (req, res) => {
     });
 
     return res
-    .status(201)
-    .json(new ApiResponse
-        (200), 
-        { like, isLiked: true },
+    .status(200)
+    .json(
+        new ApiResponse(
+        201,
+        { isLiked: true },
         "Video liked successfully"
-    )
-    
+        )
+    ); 
   
 })
     //TODO: toggle like on comment
@@ -124,21 +125,24 @@ const toggleTweetLike = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Tweet not Found");
     }
 
+    const existingLike = await Like.exists({ _id: tweetId });
+    
     if(existingLike) {
         await Like.findByIdAndDelete(existingLike._id);
 
         return res
         .status(200)
         .json(
-            new ApiResponse(201,
+            new ApiResponse(
+                201,
                 { isLiked: false },
                 "Tweet unliked successfully"
             )
         );
     }
 
-    const like = await Like.create({
-        comment: tweetId,
+    await Like.create({
+        tweet: tweetId,
         likedBy: req.user._id
     });
 
