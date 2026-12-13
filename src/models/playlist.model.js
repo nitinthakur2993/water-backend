@@ -1,14 +1,15 @@
 import mongoose, { Schema } from "mongoose";
-import { Video } from "./video.model";
 
 const playlistSchema = new Schema({
     name: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     description: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     videos: [
          {
@@ -18,12 +19,15 @@ const playlistSchema = new Schema({
     ],
     owner: {
         type: Schema.Types.ObjectId,
-        ref: "User"
+        ref: "User",
+        required: true
     }
 },
 {
     timestamps: true
 
 })
+
+playlistSchema.index({ owner: 1, createdAt: -1 })
 
 export const Playlist = mongoose.model("Playlist", playlistSchema)
